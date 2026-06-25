@@ -8,13 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('produks', function (Blueprint $table) {
-            $table->id();
-            $table->string('nama_produk');
-            $table->integer('stok');
-            $table->decimal('harga', 12, 2);
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('produks')) {
+            Schema::create('produks', function (Blueprint $table) {
+                $table->id();
+                $table->string('nama_produk');
+                $table->integer('stok');
+                $table->decimal('harga', 12, 2);
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void
